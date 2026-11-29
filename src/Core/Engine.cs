@@ -10,6 +10,7 @@ internal static class Engine
         Exit
     }
 
+    private static int s_lastMainMenuSelected = 0;
     private static GameState s_currentGameState = GameState.MainMenu;
 
     internal static void Run()
@@ -32,9 +33,14 @@ internal static class Engine
             new("Settings"),
             new("About Game"),
             new("Exit")
-        );
+        )
+        {
+            SelectedIndex = s_lastMainMenuSelected
+        };
 
-        return mainMenu.Run() switch
+        s_lastMainMenuSelected = mainMenu.Run();
+
+        return s_lastMainMenuSelected switch
         {
             0 => GameState.MainMenu,
             1 => GameState.MainMenu,
